@@ -418,6 +418,28 @@
         .order-id-line strong { color: #0f766e; letter-spacing: .02em; }
     </style>
     <meta name="theme-color" content="#0786E3">
+
+<style id="sehatra-polish-2026">
+:root{--sehatra-blue:#0786E3;--sehatra-red:#E7251C;--sehatra-navy:#03385F}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#f2f8fd 0,#fff 420px)}
+h1,h2{color:var(--sehatra-navy);letter-spacing:-.02em}
+.brand-accent{background:linear-gradient(90deg,var(--sehatra-blue),var(--sehatra-navy));-webkit-background-clip:text;background-clip:text;color:transparent}
+a,button{transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+a:hover,button:hover{transform:translateY(-2px)}
+section,.card,.product-card,.service-card{border-radius:18px}
+.card,.product-card,.service-card{box-shadow:0 10px 30px rgba(3,56,95,.10);border:1px solid rgba(7,134,227,.14)}
+.card:hover,.product-card:hover,.service-card:hover{box-shadow:0 18px 42px rgba(3,56,95,.16)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+#free-patient-file{background:linear-gradient(135deg,#eaf5fe,#fff 55%,#fff1f0);border:1px solid rgba(7,134,227,.25);box-shadow:0 18px 45px rgba(3,56,95,.13)}
+#free-patient-file h2::before{content:"FREE DOWNLOAD";display:block;font-size:.72rem;letter-spacing:.22em;color:var(--sehatra-red);margin-bottom:.5rem}
+.fa-solid,.fa-brands{color:var(--sehatra-blue)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+<meta property="og:site_name" content="Sehatra">
+<meta property="og:locale" content="en_PK">
+<meta name="theme-color" content="#03385F">
 </head>
 <body>
 
@@ -1497,5 +1519,14 @@
       <button id="analyticsDecline" type="button">No thanks</button>
     </aside>
     <script src="script.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ var els=document.querySelectorAll('section,.card,.product-card,.service-card');
+ els.forEach(function(e){e.classList.add('reveal')});
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target)}})},{threshold:.08});els.forEach(function(e){io.observe(e)})}
+ else{els.forEach(function(e){e.classList.add('visible')})}
+});
+</script>
 </body>
 </html>
