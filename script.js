@@ -240,7 +240,7 @@ function closeModal() {
 // Dashboard tab navigation (no infinite scroll)
 (function(){
   var HASH_BY_TAB = {home:'', products:'products', software:'software', services:'services', how:'how-it-works', order:'order-form-section', phc:'phc-resources', faq:'faq'};
-  var TAB_BY_HASH = {products:'products', software:'software', services:'services', comparison:'products', 'how-it-works':'how', 'order-form-section':'order', payment:'order', 'phc-resources':'phc', faq:'faq', 'documentation-areas':'products', home:'home'};
+  var TAB_BY_HASH = {phc:'phc-resources', 'free-patient-file':'home', products:'products', software:'software', services:'services', comparison:'products', 'how-it-works':'how', 'order-form-section':'order', payment:'order', 'phc-resources':'phc', faq:'faq', 'documentation-areas':'products', home:'home'};
 
   function activateTab(tab){
     if(!tab) tab = 'home';
@@ -295,8 +295,8 @@ function closeModal() {
     }
   });
 
-  window.addEventListener('hashchange', function(){ activateTab(tabFromHash()); });
-  function init(){ activateTab(tabFromHash()); }
+  window.addEventListener('hashchange', function(){ activateTab(tabFromHash()); if(location.hash==='#free-patient-file'){var f=document.getElementById('free-patient-file'); if(f) setTimeout(function(){f.scrollIntoView();},50);}; });
+  function init(){ activateTab(tabFromHash()); if(location.hash==='#free-patient-file'){var f=document.getElementById('free-patient-file'); if(f) setTimeout(function(){f.scrollIntoView();},50);}; }
   if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
 })();
 

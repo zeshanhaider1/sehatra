@@ -10,7 +10,7 @@ const PRODUCTS = new Map([
   ['Product 2: Hospital Staff HR Dossier Pack (Rs. 4,999)', 4999],
   ['Product 3: Hospital Statutory Committees Toolkit (Rs. 6,999)', 6999],
   ['Product 4: Infection Control & Waste Bundle (Rs. 2,999)', 2999],
-  ['Complete Master Accreditation Vault (All 4 Products) - Rs. 30,000', 30000]
+  ['Complete Master Accreditation Vault (All 4 Products) - Rs. 16,999', 16999]
 ]);
 
 const PAYMENTS = new Set(['Raast / Direct Bank Transfer', 'Easypaisa', 'JazzCash']);
