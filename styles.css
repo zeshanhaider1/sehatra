@@ -2342,3 +2342,9 @@ footer,.site-footer{background:var(--brand-blue-dark);color:#dbeafe}
   .mobile-bottom-nav::-webkit-scrollbar{display:none}
   body{padding-bottom:84px}
 }
+
+/* 27 Dec 2026 — Social cards one line (Shani): 6 across on PC,
+   3 across on mobile so they stay readable. */
+@media(max-width:768px){
+  #social .container > div:first-of-type{grid-template-columns:repeat(3,1fr)!important}
+}
