@@ -2362,3 +2362,31 @@ img,iframe,video{max-width:100%}
   section{padding-left:0;padding-right:0}
   table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
+
+/* 27 Dec 2026 — 100% zoom overlap fix (Shani): at 100% mobile zoom
+   icons/text overlapped; at 72% it fit. Root cause: desktop-size
+   type and tight rows on a narrow screen. Scale type down on
+   phones, let every row wrap, icons never squeeze text. */
+@media(max-width:768px){
+  body{font-size:15px;line-height:1.55}
+  h1{font-size:clamp(1.65rem,7.2vw,2.1rem)!important;line-height:1.18}
+  h2{font-size:1.35rem}
+  h3{font-size:1.08rem}
+  .welcome-copy p{font-size:.97rem}
+  .top-bar{font-size:.74rem;line-height:1.4}
+  .dash-btn{font-size:.96rem;padding:14px;gap:10px;align-items:center}
+  .dash-btn i{flex:0 0 auto}
+  .ws-card,.product-card,.service-card,.trust-box{padding:18px 16px}
+  .welcome-highlights span{font-size:.85rem;padding:7px 11px}
+  .btn{padding:12px 18px;font-size:.95rem}
+  .tab-link{font-size:.85rem}
+  .mbn-item{font-size:.64rem;min-width:0}
+  .mbn-item i{font-size:1.05rem}
+  p,li,td,span,a{overflow-wrap:break-word}
+}
+@media(max-width:420px){
+  body{font-size:14.5px}
+  .container{padding-left:14px;padding-right:14px}
+  .brand-title{font-size:1.12rem}
+  .dash-btn{font-size:.93rem}
+}
