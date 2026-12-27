@@ -2290,3 +2290,37 @@ footer,.site-footer{background:var(--brand-blue-dark);color:#dbeafe}
 @media(max-width:900px){
   .nav-links.tab-nav{flex-wrap:nowrap;overflow-x:auto}
 }
+
+/* 27 Dec 2026 — Mobile + WhatsApp colour fix (Shani screenshot)
+   WhatsApp buttons green (was forced blue with !important).
+   Mobile: header compact, tabs one scroll row with labels,
+   hero heading never hidden under sticky header. */
+.btn-wa-nav,.btn-wa-card,.btn-master-wa{
+  background:linear-gradient(135deg,#22b45e,#1da851)!important;
+  color:#fff!important;border-color:transparent!important;
+  box-shadow:0 8px 20px rgba(34,180,94,.30)!important}
+.btn-wa-nav:hover,.btn-wa-card:hover,.btn-master-wa:hover{
+  background:linear-gradient(135deg,#1da851,#178a42)!important}
+
+@media(max-width:900px){
+  .top-bar{font-size:.76rem;padding:6px 0}
+  .top-bar .delivery-badge{display:none}
+  .navbar{position:sticky;top:0}
+  .nav-container{min-height:0;padding-top:8px;padding-bottom:8px;row-gap:8px}
+  .brand-logo-wrap{width:44px;height:44px;border-radius:12px}
+  .brand-logo-img{width:37px;height:37px}
+  .brand-title{font-size:1.22rem}
+  .brand-sub{display:none}
+  .nav-cta .btn-wa-nav{width:44px;height:44px;padding:0;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;font-size:1.15rem}
+  .nav-links.tab-nav{order:3;flex-basis:100%;display:flex;flex-wrap:nowrap;
+    overflow-x:auto;justify-content:flex-start;gap:6px;padding:2px 0 4px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav-links.tab-nav::-webkit-scrollbar{display:none}
+  .navbar .tab-link{height:40px;padding:0 14px;flex:0 0 auto}
+  .navbar .tab-link .tab-label{max-width:170px;opacity:1;margin-left:7px}
+  .welcome-dashboard{padding:26px 0 14px}
+  .welcome-copy h1{font-size:clamp(1.85rem,8.5vw,2.4rem)}
+  .welcome-copy p{font-size:1rem}
+  .dash-btn{padding:15px 16px}
+}
