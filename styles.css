@@ -2324,3 +2324,21 @@ footer,.site-footer{background:var(--brand-blue-dark);color:#dbeafe}
   .welcome-copy p{font-size:1rem}
   .dash-btn{padding:15px 16px}
 }
+
+/* 27 Dec 2026 — Menu rule (Shani): mobile = bottom button menu only,
+   top menu hidden. PC = top menu only, bottom menu never shown. */
+@media(min-width:769px){
+  .mobile-bottom-nav{display:none!important}
+  .nav-links.tab-nav{display:flex!important}
+  body{padding-bottom:0}
+}
+@media(max-width:768px){
+  .nav-links.tab-nav{display:none!important}
+  .mobile-bottom-nav{display:flex!important;position:fixed;left:0;right:0;bottom:0;
+    z-index:1200;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);
+    border-top:1px solid #e2e8f0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+    justify-content:space-around;box-shadow:0 -8px 24px rgba(15,23,42,.08);
+    overflow-x:auto;scrollbar-width:none}
+  .mobile-bottom-nav::-webkit-scrollbar{display:none}
+  body{padding-bottom:84px}
+}
