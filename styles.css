@@ -2348,3 +2348,17 @@ footer,.site-footer{background:var(--brand-blue-dark);color:#dbeafe}
 @media(max-width:768px){
   #social .container > div:first-of-type{grid-template-columns:repeat(3,1fr)!important}
 }
+
+/* 27 Dec 2026 — Mobile friendly pass (Shani): checklist button stacks,
+   no sideways scroll, comfortable tap sizes. */
+html,body{overflow-x:hidden}
+img,iframe,video{max-width:100%}
+@media(max-width:768px){
+  .checklist-cta{flex-direction:column;text-align:center;padding:20px 16px!important}
+  .checklist-cta > span:last-child{width:100%;text-align:center;padding:13px 18px!important}
+  .welcome-copy h1{font-size:clamp(1.8rem,8vw,2.3rem)}
+  .dash-btn{min-height:54px;font-size:1rem}
+  .container{padding-left:16px;padding-right:16px}
+  section{padding-left:0;padding-right:0}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
