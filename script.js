@@ -22,10 +22,22 @@ function selectProductInForm(productName) {
     if (selectElem) {
         selectElem.value = productName;
     }
+    // Order form lives in its own tab panel: switch to it first, then scroll.
+    document.querySelectorAll('.tab-panel').forEach(function(p){
+        p.classList.toggle('active', p.getAttribute('data-panel') === 'order');
+    });
+    document.querySelectorAll('[data-tab]').forEach(function(t){
+        t.classList.toggle('active', t.getAttribute('data-tab') === 'order');
+    });
+    if (location.hash !== '#order-form-section') {
+        history.replaceState(null, '', '#order-form-section');
+    }
     const formSection = document.getElementById("order-form-section");
     if (formSection) {
-        formSection.scrollIntoView({ behavior: "smooth" });
+        setTimeout(function(){ formSection.scrollIntoView({ behavior: "smooth" }); }, 60);
     }
+    const nameField = document.getElementById("customerName") || document.querySelector('#orderForm input');
+    if (nameField) setTimeout(function(){ nameField.focus({ preventScroll: true }); }, 500);
 }
 
 // 3. Copy to clipboard
