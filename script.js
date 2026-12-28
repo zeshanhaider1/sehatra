@@ -299,32 +299,3 @@ function closeModal() {
   function init(){ activateTab(tabFromHash()); if(location.hash==='#free-patient-file'){var f=document.getElementById('free-patient-file'); if(f) setTimeout(function(){f.scrollIntoView();},50);}; }
   if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
 })();
-
-// Aggregate analytics is disabled until the visitor opts in for this page session.
-// Nothing is stored and nothing is sent before the click; a "no" lasts for the page only.
-(function () {
-  let enabled = false;
-  const endpoint = SUPABASE_URL + '/functions/v1/analytics';
-  // Global Privacy Control is a formal opt-out signal; honour it without asking.
-  const optedOut = navigator.globalPrivacyControl === true;
-  const send = (event, label) => {
-    if (!enabled || optedOut) return;
-    fetch(endpoint, {method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY},body:JSON.stringify({event,label})}).catch(() => {});
-  };
-  const active = () => document.querySelector('.tab-panel.active')?.getAttribute('data-panel') || 'home';
-  document.addEventListener('DOMContentLoaded', () => {
-    const choice = document.getElementById('analyticsChoice');
-    if (!choice) return;
-    if (optedOut) { choice.hidden = true; return; }
-    document.getElementById('analyticsAllow')?.addEventListener('click', () => { enabled = true; choice.hidden = true; send('page',active()); });
-    document.getElementById('analyticsDecline')?.addEventListener('click', () => { enabled = false; choice.hidden = true; });
-    document.addEventListener('click', e => {
-      if (!enabled) return;
-      const tab = e.target.closest('[data-tab]');
-      if (tab && ['home','products','software','services','how','order','phc','faq'].includes(tab.dataset.tab)) send('page',tab.dataset.tab);
-      const link = e.target.closest('a[href]');
-      if (link && link.hostname === 'wa.me') send('click','whatsapp');
-      if (e.target.closest('#orderForm button[type="submit"]')) send('click','order');
-    });
-  });
-})();
